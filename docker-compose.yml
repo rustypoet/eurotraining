@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    container_name: eurotraining_db
+    environment:
+      POSTGRES_DB: eurotraining
+      POSTGRES_USER: eurotraining
+      POSTGRES_PASSWORD: eurotraining
+    ports:
+      # Host port 5433 to avoid colliding with a native Postgres on 5432.
+      # Container still listens on 5432 internally.
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eurotraining -d eurotraining"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:

@@ -1,0 +1,45 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+
+# Node / frontend
+node_modules/
+dist/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Uploaded user files (served from wwwroot)
+wwwroot/uploads/
+wwwroot/materials/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Visual Studio / VS Code
+.vs/
+*.suo
+.vscode/
+
+# Rider / ReSharper
+*.DotSettings.user
+
+# EF Core migrations temp
+MigrationBackup/
+
+# Log files
+*.log
+logs/
+
+# Claude Code local tooling config
+.claude/
